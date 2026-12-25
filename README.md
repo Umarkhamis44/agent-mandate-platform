@@ -1,6 +1,7 @@
 # Agent Mandate Registry — testnet prototype
 
 GitHub: https://github.com/Umarkhamis44/agent-mandate-platform
+Demo: https://umarkhamis44.github.io/agent-mandate-platform/
 
 A no-code, pump.fun-style factory idea for AI-agent supervision: anyone connects an agent, chooses a template, sets plain-English rules and hard limits, and high-risk actions must be approved before a guarded wallet/tool gateway executes them.
 
