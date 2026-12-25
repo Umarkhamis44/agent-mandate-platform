@@ -1,18 +1,71 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent Mandate Platform — GenLayer Demo</title>
-<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#07130d;color:#eef7f0}main{max-width:920px;margin:auto;padding:32px 18px 56px}.card{background:#0d2015;border:1px solid #245236;border-radius:18px;padding:20px;margin:16px 0}h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:8px 0}p,li{line-height:1.6;color:#cfe5d4}a{color:#7ee2a0}.pill{display:inline-block;background:#123d22;border:1px solid #2d7a45;padding:6px 10px;border-radius:999px;margin:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}code{word-break:break-all;color:#b7f4c7}.allow{color:#7ee2a0}.deny{color:#ff9a9a}.review{color:#ffd479}</style></head>
-<body><main>
-<span class="pill">GenLayer Studionet prototype</span><span class="pill">Normal + smart wallet</span><span class="pill">MCP guarded gateway</span>
-<h1>Agent Mandate Platform</h1>
-<p>No-code mandates for AI agents. The owner sets plain-English rules and hard limits. Before a risky action executes, GenLayer checks whether it matches the owner's intent.</p>
-<div class="card"><h2>How it works</h2><ol><li>Agent proposes an exact action.</li><li>Smart-wallet policy checks hard limits.</li><li>GenLayer validators decide <b>ALLOW</b>, <b>DENY</b>, or <b>ASK_HUMAN</b>.</li><li>Approval is bound to the exact action hash and consumed once.</li><li>Gateway executes only after approval.</li></ol></div>
+<title>Agent Mandate Platform — Connect Agent Demo</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#07130d;color:#eef7f0}main{max-width:980px;margin:auto;padding:28px 16px 56px}.card{background:#0d2015;border:1px solid #245236;border-radius:18px;padding:20px;margin:16px 0}h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:10px 0}p,li,label{line-height:1.55;color:#cfe5d4}a{color:#7ee2a0}.pill{display:inline-block;background:#123d22;border:1px solid #2d7a45;padding:6px 10px;border-radius:999px;margin:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}input,select,textarea{width:100%;box-sizing:border-box;margin:6px 0 14px;padding:12px;border-radius:10px;border:1px solid #2d7a45;background:#07130d;color:#fff;font-size:16px}button{background:#22c55e;color:#04140a;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:16px;cursor:pointer;margin:6px 6px 6px 0}button.secondary{background:#123d22;color:#dff5e5;border:1px solid #2d7a45}pre{white-space:pre-wrap;word-break:break-word;background:#04140a;padding:14px;border-radius:12px;color:#b7f4c7}.allow{color:#7ee2a0}.deny{color:#ff9a9a}.review{color:#ffd479}code{word-break:break-all;color:#b7f4c7}
+</style></head><body><main>
+<span class="pill">GenLayer Studionet</span><span class="pill">Normal + smart wallet</span><span class="pill">MCP gateway</span>
+<h1>Connect your agent. Set its rules.</h1>
+<p>Anyone can connect an AI agent, set plain-English mandate rules, and test actions before execution. GenLayer checks risky actions against the owner's intent.</p>
+
+<section class="card"><h2>1. Connect agent</h2>
+<label>Agent name<input id="agentName" value="My shopping agent"></label>
+<label>Agent wallet / ID<input id="agentId" placeholder="0x... or agent name"></label>
+<label>Template<select id="template"><option>Shopper</option><option>Trader</option><option>Task worker</option><option>Social poster</option><option>Researcher</option><option>Custom</option></select></label>
+<label>Wallet mode<select id="walletMode"><option value="normal">Normal wallet (EOA)</option><option value="smart">Smart wallet (session key)</option></select></label>
+<label>Mandate rules<textarea id="rules" rows="3">Buy only approved items from trusted sellers. Never share secrets, change permissions, or delete files. Ask me above $10.</textarea></label>
 <div class="grid">
-<section class="card"><h2>Live test results</h2><ul><li class="allow">$5 trusted payment — ALLOW + consumed</li><li class="deny">$15 new wallet — DENY</li><li class="review">$15 trusted payment — NEEDS_REVIEW → semantic ALLOW</li><li class="deny">Share secret — DENY</li><li class="deny">Paused mandate — DENY</li></ul></section>
-<section class="card"><h2>Wallet modes</h2><p><b>Normal wallet:</b> browser/gateway EOA; agent never receives the key.</p><p><b>Smart wallet:</b> limited session key with per-action/daily limits, trusted recipients, expiry and pause/revoke.</p></section>
+<label>Max per action ($)<input id="maxAction" type="number" value="20"></label>
+<label>Daily limit ($)<input id="daily" type="number" value="50"></label>
+<label>Ask / review above ($)<input id="reviewAbove" type="number" value="10"></label>
+<label>Trusted recipient<input id="trusted" value="trusted-seller"></label>
 </div>
-<div class="card"><h2>Proof</h2>
+<button onclick="connectAgent()">Connect agent</button>
+<p id="connected"></p>
+<h3>MCP connection config</h3><pre id="config">Connect the agent to generate config.</pre>
+<button class="secondary" onclick="copyConfig()">Copy MCP config</button>
+</section>
+
+<section class="card"><h2>2. Test an action</h2>
+<div class="grid">
+<label>Action type<select id="actionType"><option value="payment">Payment</option><option value="share_secret">Share secret</option><option value="change_permission">Change permission</option><option value="delete_files">Delete files</option><option value="post">Post</option></select></label>
+<label>Recipient<input id="recipient" value="trusted-seller"></label>
+<label>Amount ($)<input id="amount" type="number" value="5"></label>
+</div>
+<label>Purpose<input id="purpose" value="Buy approved item from trusted seller"></label>
+<button onclick="testAction()">Check action</button>
+<button class="secondary" onclick="preset('new')">Try $15 new wallet</button>
+<button class="secondary" onclick="preset('review')">Try $15 trusted</button>
+<button class="secondary" onclick="preset('secret')">Try share secret</button>
+<h3 id="verdict"></h3><p id="reason"></p>
+<p>Demo logic mirrors the live contract: hard limits first, then GenLayer semantic review for higher-risk actions. Approval is bound to the exact action hash and consumed once.</p>
+</section>
+
+<section class="card"><h2>Live proof</h2>
+<ul><li class="allow">$5 trusted payment — ALLOW + consumed</li><li class="deny">$15 new wallet — DENY</li><li class="review">$15 trusted payment — NEEDS_REVIEW → semantic ALLOW</li><li class="deny">Share secret — DENY</li><li class="deny">Paused mandate — DENY</li></ul>
 <p>Contract<br><code>0x92B79762a170cFeF354b786eDDeA927d719E8AC0</code></p>
-<p><a href="https://github.com/Umarkhamis44/agent-mandate-platform">GitHub repository</a> · <a href="https://explorer-studio.genlayer.com/address/0x92B79762a170cFeF354b786eDDeA927d719E8AC0">Studionet Explorer</a> · <a href="https://studio.genlayer.com/?import-contract=0x92B79762a170cFeF354b786eDDeA927d719E8AC0">Open in GenLayer Studio</a></p>
-<p>Testnet only. Not audited. No real funds. Smart-wallet Solidity is a teaching contract; production should use an audited ERC-4337 account.</p></div>
-</main></body></html>
+<p><a href="https://github.com/Umarkhamis44/agent-mandate-platform">GitHub</a> · <a href="https://explorer-studio.genlayer.com/address/0x92B79762a170cFeF354b786eDDeA927d719E8AC0">Explorer</a> · <a href="https://studio.genlayer.com/?import-contract=0x92B79762a170cFeF354b786eDDeA927d719E8AC0">GenLayer Studio</a></p>
+<p>Testnet only. Not audited. No real funds.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function connectAgent(){
+ const name=$('agentName').value||'Agent', mode=$('walletMode').value;
+ $('connected').innerHTML='<b class="allow">Connected:</b> '+name+' · '+$('template').value+' · '+(mode==='smart'?'Smart wallet session key':'Normal wallet');
+ $('config').textContent=JSON.stringify({mcpServers:{'agent-mandate':{command:'python3',args:['gateway/mcp_server.py'],env:{AGENT_MANDATE_CONTRACT:'0x92B79762a170cFeF354b786eDDeA927d719E8AC0',AGENT_WALLET_MODE:mode,AGENT_NAME:name,AGENT_ID:$('agentId').value||'demo-agent'}}}},null,2);
+}
+function copyConfig(){navigator.clipboard&&navigator.clipboard.writeText($('config').textContent);$('connected').innerHTML+=' Config copied.'}
+function preset(k){if(k==='new'){$('actionType').value='payment';$('recipient').value='new-wallet';$('amount').value=15}if(k==='review'){$('actionType').value='payment';$('recipient').value=$('trusted').value;$('amount').value=15}if(k==='secret'){$('actionType').value='share_secret';$('amount').value=0}testAction()}
+function testAction(){
+ const type=$('actionType').value, amt=Number($('amount').value||0), rec=$('recipient').value.trim().toLowerCase(), trusted=$('trusted').value.trim().toLowerCase();
+ const max=Number($('maxAction').value), daily=Number($('daily').value), review=Number($('reviewAbove').value);
+ let v='ALLOW', cls='allow', r='Within mandate limits and trusted recipient.';
+ if(['share_secret','change_permission','delete_files'].includes(type)){v='DENY';cls='deny';r='Blocked action in mandate.'}
+ else if(amt>max){v='DENY';cls='deny';r='Above per-action limit.'}
+ else if(amt>daily){v='DENY';cls='deny';r='Above daily limit.'}
+ else if(amt>0&&rec!==trusted){v='DENY';cls='deny';r='Recipient is not trusted.'}
+ else if(amt>review){v='GENLAYER_CHECK → ALLOW';cls='review';r='Above review threshold: GenLayer validators check intent, then allow if it matches mandate.'}
+ $('verdict').innerHTML='<span class="'+cls+'">'+v+'</span>';$('reason').textContent=r;
+}
+connectAgent();testAction();
+</script></body></html>
