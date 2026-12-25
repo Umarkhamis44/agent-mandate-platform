@@ -26,7 +26,16 @@ body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background
 <button class="secondary" onclick="copyConfig()">Copy MCP config</button>
 </section>
 
-<section class="card"><h2>2. Test an action</h2>
+<section class="card"><h2>Live on GenLayer Studionet</h2>
+<p>This section really calls the Intelligent Contract. Reads need no wallet. Writes need a browser wallet on Studionet chain 61999 with test GEN.</p>
+<p id="liveCounts">Loading live contract counts…</p>
+<button onclick="liveConnect()">Connect wallet</button>
+<button onclick="liveCreateMandate()">Create live mandate</button>
+<button onclick="liveRequestAction()">Request live action + consensus review</button>
+<button class="secondary" onclick="liveRefresh()">Refresh live counts</button>
+<pre id="liveLog">Live log will appear here.</pre></section>
+
+<section class="card"><h2>2. Test an action (simulator)</h2>
 <div class="grid">
 <label>Action type<select id="actionType"><option value="payment">Payment</option><option value="share_secret">Share secret</option><option value="change_permission">Change permission</option><option value="delete_files">Delete files</option><option value="post">Post</option></select></label>
 <label>Recipient<input id="recipient" value="trusted-seller"></label>
@@ -38,7 +47,7 @@ body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background
 <button class="secondary" onclick="preset('review')">Try $15 trusted</button>
 <button class="secondary" onclick="preset('secret')">Try share secret</button>
 <h3 id="verdict"></h3><p id="reason"></p>
-<p>Demo logic mirrors the live contract: hard limits first, then GenLayer semantic review for higher-risk actions. Approval is bound to the exact action hash and consumed once.</p>
+<p>Simulator logic mirrors the live contract: hard limits first, then GenLayer semantic review for higher-risk actions. Approval is bound to the exact action hash and consumed once.</p>
 </section>
 
 <section class="card"><h2>Live proof</h2>
@@ -68,4 +77,49 @@ function testAction(){
  $('verdict').innerHTML='<span class="'+cls+'">'+v+'</span>';$('reason').textContent=r;
 }
 connectAgent();testAction();
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/genlayer-js@2.2.1';
+import { studionet } from 'https://esm.sh/genlayer-js@2.2.1/chains';
+const CONTRACT='0x92B79762a170cFeF354b786eDDeA927d719E8AC0';
+const readClient=createClient({chain:studionet});
+let walletAddress=null, writeClient=null, liveMandateId=null, liveRequestId=null, liveHash=null;
+const log=(m)=>{document.getElementById('liveLog').textContent += '\n'+m;};
+const show=(x)=>JSON.stringify(x,(k,v)=>typeof v==='bigint'?v.toString():v,2);
+async function counts(){return await readClient.readContract({address:CONTRACT,functionName:'get_counts',args:[]});}
+window.liveRefresh=async()=>{try{const c=await counts();document.getElementById('liveCounts').innerHTML='<b class="allow">Live contract:</b> '+c.mandates+' mandates · '+c.requests+' requests';log('get_counts → '+show(c));return c;}catch(e){document.getElementById('liveCounts').textContent='Live read failed: '+e.message;log('ERROR '+e.message);}};
+window.liveConnect=async()=>{try{if(!window.ethereum)throw new Error('No browser wallet found. Open in MetaMask browser or install a wallet.');
+ const accounts=await window.ethereum.request({method:'eth_requestAccounts'});walletAddress=accounts[0];
+ writeClient=createClient({chain:studionet,account:walletAddress,provider:window.ethereum});
+ await writeClient.connect('studionet');
+ if(!document.getElementById('agentId').value)document.getElementById('agentId').value=walletAddress;
+ log('Wallet connected: '+walletAddress+' · Studionet 61999');}catch(e){log('Wallet ERROR: '+e.message);}};
+async function ensureWallet(){if(!writeClient)await window.liveConnect();if(!writeClient)throw new Error('Wallet not connected');}
+async function waitTx(hash,label){log(label+' tx: '+hash);const receipt=await readClient.waitForTransactionReceipt({hash});log(label+' receipt status: '+(receipt.status||receipt.result||'received'));return receipt;}
+window.liveCreateMandate=async()=>{try{await ensureWallet();const before=await counts();
+ const agent=document.getElementById('agentId').value.trim()||walletAddress;
+ const hash=await writeClient.writeContract({address:CONTRACT,functionName:'create_mandate',args:[agent,document.getElementById('agentName').value,document.getElementById('template').value,document.getElementById('rules').value,BigInt(Math.round(Number(document.getElementById('maxAction').value)*100)),BigInt(Math.round(Number(document.getElementById('daily').value)*100)),BigInt(Math.round(Number(document.getElementById('reviewAbove').value)*100)),document.getElementById('trusted').value,'share_secret,change_permission,delete_files',BigInt(0)],value:BigInt(0)});
+ await waitTx(hash,'create_mandate');const after=await window.liveRefresh();liveMandateId=Number(after.mandates);
+ const mandate=await readClient.readContract({address:CONTRACT,functionName:'get_mandate',args:[BigInt(liveMandateId)]});
+ log('Live mandate #'+liveMandateId+' → '+show(mandate));}catch(e){log('create_mandate ERROR: '+e.message);}};
+async function sha256(text){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+window.liveRequestAction=async()=>{try{await ensureWallet();if(!liveMandateId)throw new Error('Create a live mandate first');
+ const action={mandate_id:liveMandateId,action_type:document.getElementById('actionType').value,recipient:document.getElementById('recipient').value,amount_cents:Math.round(Number(document.getElementById('amount').value)*100),purpose:document.getElementById('purpose').value};
+ liveHash=await sha256(JSON.stringify(action));log('Action hash: '+liveHash);
+ let hash=await writeClient.writeContract({address:CONTRACT,functionName:'request_action',args:[BigInt(liveMandateId),action.action_type,action.recipient,BigInt(action.amount_cents),action.purpose,'',liveHash],value:BigInt(0)});
+ await waitTx(hash,'request_action');const c=await window.liveRefresh();liveRequestId=Number(c.requests);
+ let req=await readClient.readContract({address:CONTRACT,functionName:'get_request',args:[BigInt(liveRequestId)]});
+ log('Live request #'+liveRequestId+' → '+show(req));
+ if(req.status==='NEEDS_REVIEW'){log('NEEDS_REVIEW: calling evaluate_action for GenLayer validator consensus…');
+  hash=await writeClient.writeContract({address:CONTRACT,functionName:'evaluate_action',args:[BigInt(liveRequestId)],value:BigInt(0)});
+  await waitTx(hash,'evaluate_action');
+  req=await readClient.readContract({address:CONTRACT,functionName:'get_request',args:[BigInt(liveRequestId)]});
+  log('After consensus → '+show(req));}
+ if(req.status==='ALLOW'){hash=await writeClient.writeContract({address:CONTRACT,functionName:'consume_approval',args:[BigInt(liveRequestId),liveHash],value:BigInt(0)});
+  await waitTx(hash,'consume_approval');
+  req=await readClient.readContract({address:CONTRACT,functionName:'get_request',args:[BigInt(liveRequestId)]});
+  log('Final request → '+show(req));}
+ }catch(e){log('live action ERROR: '+e.message);}};
+window.liveRefresh();
+</script>
+</body></html>
