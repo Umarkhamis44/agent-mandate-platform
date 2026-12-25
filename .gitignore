@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+*.log
+gateway-ledger.json
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

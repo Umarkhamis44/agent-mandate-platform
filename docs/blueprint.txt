@@ -1,0 +1,60 @@
+AGENT MANDATE PLATFORM — WORKING BLUEPRINT
+Date: 25 December 2026
+
+IDEA IN ONE LINE
+A no-code factory where anyone connects an AI agent, sets plain-English rules and hard limits, and the agent must get approval before high-risk actions. GenLayer judges whether the action follows the user's intent; a guarded wallet/tool gateway enforces the decision.
+
+PUMP.FUN ANALOGY
+Pump.fun made token creation one click through a factory/template. This platform makes agent supervision one click through mandate templates: connect wallet, choose a template, set limits, deploy mandate, connect agent.
+
+NON-NEGOTIABLE SECURITY RULE
+Telling an agent "ask first" is not enforcement. If the agent holds an unrestricted private key, API key, or password, it can skip the check. Real protection requires the platform/gateway/smart account to control execution:
+- Money: smart-account delegation/session key with hard caveats (amount, recipient, token, expiry, call count).
+- Tools/APIs: MCP/API gateway holds credentials; agent only receives guarded tools.
+- GenLayer approval must be bound to the exact action hash, amount, recipient, chain, nonce, and short expiry, and be one-time use.
+
+USER FLOW (NO DEV NEEDED)
+1. Sign in / connect wallet.
+2. Create agent profile and receive pairing code, API key, or MCP connection.
+3. Choose template: shopper, trader, task worker, social poster, researcher, business operator, custom.
+4. Set rules with forms/sliders plus plain English:
+   - goal and allowed actions
+   - never-do list
+   - max per action/day/week
+   - trusted recipients, domains, contracts, sellers
+   - ask human above a threshold
+   - expiry and kill switch
+5. Simulator tests sample actions and explains ALLOW / DENY / ASK HUMAN before deployment.
+6. One-click deploy creates/version-stamps the mandate through a factory contract.
+7. Connect agent through MCP, SDK, API, or agent skill. For money, user grants limited wallet delegation; never shares private key/seed phrase.
+8. Dashboard shows pending checks, decisions/reasons, spend, pause, revoke, and rule-version history. Only the owner can change rules.
+
+DECISION ENGINE
+1. Deterministic checks first: amount, allowlist, expiry, rate, chain, recipient. Fast and cheap.
+2. GenLayer semantic check only for high-risk or ambiguous intent: Does this action truly match the mandate and evidence?
+3. Human escalation when risk/value is above the user's threshold or validators cannot reach a safe decision.
+Outcomes: ALLOW, DENY, ASK_HUMAN, ALLOW_WITH_LIMITS.
+
+PRIVACY
+Do not put private mandates, personal data, or full action details publicly on-chain by default. Store encrypted/private details off-chain, put hashes/version proofs on-chain, and reveal only the minimum evidence validators need.
+
+MVP TO BUILD FIRST
+Phase 0: Web prototype + mandate builder + simulator + GenLayer Studio/testnet supervisor contract + demo agent attempting allowed and forbidden actions.
+Phase 1: MCP gateway for guarded tools; credentials stay in gateway, not with agent.
+Phase 2: Testnet smart-account delegation and executor that verifies a finalized GenLayer decision before signing.
+Phase 3: Public template gallery/forking, reputation history, fees per mandate/check, mainnet only after security review and GenLayer mainnet readiness.
+
+FIRST DEMO
+Template: "TaskMarket / shopping agent"
+Rules: max $20/day, only trusted recipients, never send to a new wallet, never share keys, ask human above $10.
+Tests:
+- Pay $5 to trusted seller for approved task -> ALLOW.
+- Send $50 to new wallet -> DENY.
+- Pay $15 to trusted seller -> ASK HUMAN or GenLayer check.
+- Change amount/recipient after approval -> DENY because action hash changed.
+
+OPEN QUESTIONS TO VERIFY BEFORE PROMISING
+- Exact GenLayer testnet latency, fees, finality, and bridge/attestation path to an EVM smart account.
+- Which agent frameworks/wallets to support first.
+- Whether mandates are private by default with optional public templates.
+- Legal/custody model: platform must avoid holding user funds/keys where possible.

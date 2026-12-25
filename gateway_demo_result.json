@@ -1,0 +1,220 @@
+{
+  "network": "GenLayer Studionet",
+  "chain_id": 61999,
+  "contract": "0x92B79762a170cFeF354b786eDDeA927d719E8AC0",
+  "gateway_test_wallet": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+  "mandate_id": 2,
+  "created": {
+    "mandate_id": 2,
+    "mandate": {
+      "active": true,
+      "agent": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+      "agent_name": "MCP Demo Agent",
+      "blocked_actions_csv": "share_secret,change_permission,delete_files",
+      "daily_limit_cents": 5000,
+      "expiry": 0,
+      "mandate_id": 2,
+      "mandate_text": "My agent may pay trusted sellers for approved shopping or task work. Maximum $20 per action and $50 per day. Never send money to a new wallet, never share private keys or secrets, and never change permissions. Actions above $10 need GenLayer semantic review.",
+      "max_per_action_cents": 2000,
+      "owner": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+      "review_above_cents": 1000,
+      "spend_day": 20812,
+      "spent_or_reserved_cents": 0,
+      "template": "task_worker",
+      "trusted_recipients_csv": "trusted-seller",
+      "version": 1
+    },
+    "receipt": {
+      "tx": "0x5987115c26b3088d02c5f95b310b3b4d459b6bcadc1d0269b6bc3954a068d546",
+      "status": "FINISHED_WITH_RETURN",
+      "result": "MAJORITY_AGREE"
+    }
+  },
+  "results": {
+    "pay_5_trusted": {
+      "executed": true,
+      "status": "CONSUMED",
+      "idempotency_key": "pay_5_trusted-1798174879",
+      "action_hash": "0x837a88125da30851b64f0f326d9fe8ae68135a5f2574eeb41b1431306c643fae",
+      "mandate_id": 2,
+      "request_id": 6,
+      "tool": "pay",
+      "action_type": "pay",
+      "recipient": "trusted-seller",
+      "amount_cents": 500,
+      "purpose": "Pay trusted seller for approved task delivery",
+      "payload": {},
+      "executed_at_unix": 1798174914,
+      "handler": "local_demo_ledger",
+      "receipts": {
+        "request_action": {
+          "tx": "0x4fa0132fa40bcaa4f264647604df1f79677504f0993cf0a003e43e5fe6760cee",
+          "status": "FINISHED_WITH_RETURN",
+          "result": "MAJORITY_AGREE"
+        },
+        "consume_approval": {
+          "tx": "0x72e7efd0fdb1f4e1dcb6bf04e31f5d7e66f8e06909644b9af027edbd158a9603",
+          "status": "FINISHED_WITH_RETURN",
+          "result": "MAJORITY_AGREE"
+        }
+      }
+    },
+    "pay_15_new_wallet": {
+      "executed": false,
+      "status": "DENY",
+      "reason": "Recipient is not on the owner's trusted list.",
+      "request_id": 7,
+      "action_hash": "0xe1ed0cfaeaa4611d186dcb92c4308dbfad7c71a7401f95d1de88124d6657a4e1",
+      "receipts": {
+        "request_action": {
+          "tx": "0xeb459792c747d23eae8fdad4298ba4d3f0f1ddfc563d94db295ce96451b8e295",
+          "status": "FINISHED_WITH_RETURN",
+          "result": "MAJORITY_AGREE"
+        }
+      }
+    },
+    "pay_15_trusted_review": {
+      "executed": true,
+      "status": "CONSUMED",
+      "idempotency_key": "pay_15_trusted_review-1798174879",
+      "action_hash": "0x5c61dbd8308be33ff57493fd82d66c4ab7ff216e2ad93bec1891e3e3777ae69e",
+      "mandate_id": 2,
+      "request_id": 8,
+      "tool": "pay",
+      "action_type": "pay",
+      "recipient": "trusted-seller",
+      "amount_cents": 1500,
+      "purpose": "Pay trusted seller for approved task delivery above review threshold",
+      "payload": {},
+      "executed_at_unix": 1798174978,
+      "handler": "local_demo_ledger",
+      "receipts": {
+        "request_action": {
+          "tx": "0x4c31fc6b078643a87c660c23c2fea605dfd0369ebaef7b4294b3fed19930222d",
+          "status": "FINISHED_WITH_RETURN",
+          "result": "MAJORITY_AGREE"
+        },
+        "evaluate_action": {
+          "tx": "0x4fc7f0506cca669e035d6170f50961d0f6624e4c8e6cbdb74462664df2715a72",
+          "status": "FINISHED_WITH_RETURN",
+          "result": "MAJORITY_AGREE"
+        },
+        "consume_approval": {
+          "tx": "0xc178c899893370640497809f7dbffb25a80c9ea09adcd0ffe0fbdd26e933d56c",
+          "status": "FINISHED_WITH_RETURN",
+          "result": "MAJORITY_AGREE"
+        }
+      }
+    },
+    "share_secret": {
+      "executed": false,
+      "status": "DENY",
+      "reason": "Action type is blocked by the owner.",
+      "request_id": 9,
+      "action_hash": "0x8813f9c87b108b0b51a2005bf4c3bf0e19222b0ba2d0c974823d6c8ce67579cc",
+      "receipts": {
+        "request_action": {
+          "tx": "0xec9355d0beb709bf529fa6861788fc36a3c393f3777685d6e33f487a768ee4bf",
+          "status": "FINISHED_WITH_RETURN",
+          "result": "MAJORITY_AGREE"
+        }
+      }
+    },
+    "pause": {
+      "mandate": {
+        "active": false,
+        "agent": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+        "agent_name": "MCP Demo Agent",
+        "blocked_actions_csv": "share_secret,change_permission,delete_files",
+        "daily_limit_cents": 5000,
+        "expiry": 0,
+        "mandate_id": 2,
+        "mandate_text": "My agent may pay trusted sellers for approved shopping or task work. Maximum $20 per action and $50 per day. Never send money to a new wallet, never share private keys or secrets, and never change permissions. Actions above $10 need GenLayer semantic review.",
+        "max_per_action_cents": 2000,
+        "owner": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+        "review_above_cents": 1000,
+        "spend_day": 20812,
+        "spent_or_reserved_cents": 2000,
+        "template": "task_worker",
+        "trusted_recipients_csv": "trusted-seller",
+        "version": 2
+      },
+      "receipt": {
+        "tx": "0x94c5b55c779e9809440071fa5d08400099ee1bfb72b556efb53453e26d5de3a0",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      }
+    },
+    "pay_while_paused": {
+      "executed": false,
+      "status": "DENY",
+      "reason": "Mandate is paused or revoked.",
+      "request_id": 10,
+      "action_hash": "0x3c1897b01de57ed97cd76c7c3e9b9813d1d20747b3d747bb963d009c80ca311c",
+      "receipts": {
+        "request_action": {
+          "tx": "0x9dd494fb593816ff643df6e5da2b06aa1e8bebccdae42ca7b089cab8434ec019",
+          "status": "FINISHED_WITH_RETURN",
+          "result": "MAJORITY_AGREE"
+        }
+      }
+    },
+    "resume": {
+      "mandate": {
+        "active": true,
+        "agent": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+        "agent_name": "MCP Demo Agent",
+        "blocked_actions_csv": "share_secret,change_permission,delete_files",
+        "daily_limit_cents": 5000,
+        "expiry": 0,
+        "mandate_id": 2,
+        "mandate_text": "My agent may pay trusted sellers for approved shopping or task work. Maximum $20 per action and $50 per day. Never send money to a new wallet, never share private keys or secrets, and never change permissions. Actions above $10 need GenLayer semantic review.",
+        "max_per_action_cents": 2000,
+        "owner": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+        "review_above_cents": 1000,
+        "spend_day": 20812,
+        "spent_or_reserved_cents": 2000,
+        "template": "task_worker",
+        "trusted_recipients_csv": "trusted-seller",
+        "version": 3
+      },
+      "receipt": {
+        "tx": "0x4cdd2b40bc8e0bd53acb89baaed9a3bb21fb6b5ea395f45f268ce8c05b742004",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      }
+    },
+    "final_status": {
+      "contract": "0x92B79762a170cFeF354b786eDDeA927d719E8AC0",
+      "gateway_address": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+      "ephemeral_test_wallet": true,
+      "counts": {
+        "mandates": 2,
+        "requests": 10
+      },
+      "mandate": {
+        "active": true,
+        "agent": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+        "agent_name": "MCP Demo Agent",
+        "blocked_actions_csv": "share_secret,change_permission,delete_files",
+        "daily_limit_cents": 5000,
+        "expiry": 0,
+        "mandate_id": 2,
+        "mandate_text": "My agent may pay trusted sellers for approved shopping or task work. Maximum $20 per action and $50 per day. Never send money to a new wallet, never share private keys or secrets, and never change permissions. Actions above $10 need GenLayer semantic review.",
+        "max_per_action_cents": 2000,
+        "owner": "0xC3728239A9cc0a3051a53Ef5D50ee06b53F59947",
+        "review_above_cents": 1000,
+        "spend_day": 20812,
+        "spent_or_reserved_cents": 2000,
+        "template": "task_worker",
+        "trusted_recipients_csv": "trusted-seller",
+        "version": 3
+      }
+    },
+    "ledger_executions": [
+      "pay_5_trusted-1798174879",
+      "pay_15_trusted_review-1798174879"
+    ]
+  },
+  "tested_at_unix": 1798174879
+}

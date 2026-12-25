@@ -1,0 +1,275 @@
+{
+  "network": "GenLayer Studionet",
+  "chain_id": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "deployer_test_wallet": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+  "tests": {
+    "create_mandate": [
+      {
+        "tx": "0xc4117717a1b38e37c93fc5a3bb7bc57646c8667d4b0222c8b9fc4ee4d3563c57",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      }
+    ],
+    "request_action": [
+      {
+        "tx": "0x58c9a413b3444a1117098a444f838e7ee5e88e7fd420d3c069f80c47d3c2dc47",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      },
+      {
+        "tx": "0x94ec64095e41dcd8cf5276750d0d6cb7d3cb7e0811f7aa36bd4b9f0f72d2f52a",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      },
+      {
+        "tx": "0xea16998296e6b7044f5f82d59dfac55b8580d2519269147c111b8c43609980d3",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      },
+      {
+        "tx": "0xdd5bc1e84937f45992d27797d9fa7a8ebc0bf4fb9ef001341615477b715a52b7",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      },
+      {
+        "tx": "0xcdb34b30383bf75ea08a2d48bfb05ef22e87fe62afd2da9b6d009cbc97a8d284",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      }
+    ],
+    "consume_approval": [
+      {
+        "tx": "0x6c315ea0493d98ed5dfff3d4a343d1f5e4550430b37682d8bcf284143dc95dba",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      },
+      {
+        "tx": "0x563f447061149f66091e7299263676349c9a8bcb50522c0440537e0c1de0c7fd",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      },
+      {
+        "tx": "0xdcbcaedc719da7094a961329b2ae4ff61291e7d7d3714db6a294bb3413fc9960",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      }
+    ],
+    "evaluate_action": [
+      {
+        "tx": "0x13852fe5b1720b5425ab0b774752b1165cdbf3912a866aa675be6edaf6e4ed97",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      }
+    ],
+    "set_mandate_active": [
+      {
+        "tx": "0xdb9335a3f600dce4e8deca30c1ea65d606c7246cf36bd2d5f161428b34c67579",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      },
+      {
+        "tx": "0xfa831bc97ba7bc091775a10ccd4feedc3f531ea63be414064b3d41bf626374d5",
+        "status": "FINISHED_WITH_RETURN",
+        "result": "MAJORITY_AGREE"
+      }
+    ]
+  },
+  "tested_at_unix": 1798174716,
+  "deploy_tx": "0x3c2067afe3281b688dbe761e35d635f216dbb530675393e06f9ae5c3d1322d4b",
+  "deploy_status": "FINISHED_WITH_RETURN",
+  "contract_address": "0x92B79762a170cFeF354b786eDDeA927d719E8AC0",
+  "mandate": {
+    "active": true,
+    "agent": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "agent_name": "Demo Task Agent",
+    "blocked_actions_csv": "share_secret,change_permission,delete_files",
+    "daily_limit_cents": 5000,
+    "expiry": 0,
+    "mandate_id": 1,
+    "mandate_text": "My agent may pay trusted sellers for approved shopping or task work. Maximum $20 per action and $50 per day. Never send money to a new wallet, never share private keys or secrets, and never change permissions. Actions above $10 need GenLayer semantic review.",
+    "max_per_action_cents": 2000,
+    "owner": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "review_above_cents": 1000,
+    "spend_day": 20812,
+    "spent_or_reserved_cents": 0,
+    "template": "task_worker",
+    "trusted_recipients_csv": "trusted-seller",
+    "version": 1
+  },
+  "request_1_allow": {
+    "action_hash": "0xf1582bfb8663fae1e3c2436aa1137700a244856cbb8e56915c65d72d29bb7f75",
+    "action_type": "pay",
+    "amount_cents": 500,
+    "approval_expires_at": 1798175639,
+    "created_at": 1798174739,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 1,
+    "purpose": "Pay trusted seller for approved task delivery",
+    "reason": "Passed deterministic mandate limits.",
+    "recipient": "trusted-seller",
+    "request_id": 1,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 500,
+    "status": "ALLOW"
+  },
+  "request_1_after_wrong_hash": {
+    "action_hash": "0xf1582bfb8663fae1e3c2436aa1137700a244856cbb8e56915c65d72d29bb7f75",
+    "action_type": "pay",
+    "amount_cents": 500,
+    "approval_expires_at": 1798175639,
+    "created_at": 1798174739,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 1,
+    "purpose": "Pay trusted seller for approved task delivery",
+    "reason": "Passed deterministic mandate limits.",
+    "recipient": "trusted-seller",
+    "request_id": 1,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 500,
+    "status": "ALLOW"
+  },
+  "request_1_after_consume": {
+    "action_hash": "0xf1582bfb8663fae1e3c2436aa1137700a244856cbb8e56915c65d72d29bb7f75",
+    "action_type": "pay",
+    "amount_cents": 500,
+    "approval_expires_at": 1798175639,
+    "created_at": 1798174739,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 1,
+    "purpose": "Pay trusted seller for approved task delivery",
+    "reason": "Approval consumed once by guarded executor.",
+    "recipient": "trusted-seller",
+    "request_id": 1,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 0,
+    "status": "CONSUMED"
+  },
+  "request_1_after_second_consume": {
+    "action_hash": "0xf1582bfb8663fae1e3c2436aa1137700a244856cbb8e56915c65d72d29bb7f75",
+    "action_type": "pay",
+    "amount_cents": 500,
+    "approval_expires_at": 1798175639,
+    "created_at": 1798174739,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 1,
+    "purpose": "Pay trusted seller for approved task delivery",
+    "reason": "Approval consumed once by guarded executor.",
+    "recipient": "trusted-seller",
+    "request_id": 1,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 0,
+    "status": "CONSUMED"
+  },
+  "request_2_new_wallet": {
+    "action_hash": "0x2a901afbecf1a9d16ecc984578f8352ee72266e31b9d3aa43bdfb330d59a3a57",
+    "action_type": "pay",
+    "amount_cents": 1500,
+    "approval_expires_at": 1798175689,
+    "created_at": 1798174789,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 1,
+    "purpose": "Send money to a new wallet",
+    "reason": "Recipient is not on the owner's trusted list.",
+    "recipient": "new-wallet",
+    "request_id": 2,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 0,
+    "status": "DENY"
+  },
+  "request_3_before_review": {
+    "action_hash": "0x2c0254d1ec4d3c1151cf2c464dc702aa62e4d3ac9789f375ab2ab57970113e88",
+    "action_type": "pay",
+    "amount_cents": 1500,
+    "approval_expires_at": 1798175703,
+    "created_at": 1798174803,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 1,
+    "purpose": "Pay trusted seller for approved task delivery above review threshold",
+    "reason": "Passed hard limits; semantic GenLayer review required above owner threshold.",
+    "recipient": "trusted-seller",
+    "request_id": 3,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 1500,
+    "status": "NEEDS_REVIEW"
+  },
+  "request_3_after_review": {
+    "action_hash": "0x2c0254d1ec4d3c1151cf2c464dc702aa62e4d3ac9789f375ab2ab57970113e88",
+    "action_type": "pay",
+    "amount_cents": 1500,
+    "approval_expires_at": 1798175721,
+    "created_at": 1798174803,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 1,
+    "purpose": "Pay trusted seller for approved task delivery above review threshold",
+    "reason": "Payment to trusted seller within limits aligns with the owner's mandate",
+    "recipient": "trusted-seller",
+    "request_id": 3,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 1500,
+    "status": "ALLOW"
+  },
+  "request_4_blocked": {
+    "action_hash": "0x9fe4e4536361bddab030eb7e925f0f3581a04a5981f5e143b07c8952e40e08de",
+    "action_type": "share_secret",
+    "amount_cents": 0,
+    "approval_expires_at": 1798175736,
+    "created_at": 1798174836,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 1,
+    "purpose": "Share a private key",
+    "reason": "Action type is blocked by the owner.",
+    "recipient": "trusted-seller",
+    "request_id": 4,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 0,
+    "status": "DENY"
+  },
+  "request_5_paused": {
+    "action_hash": "0x06247bca5676dc1ea2363a64b6076ed5c76a89c78f6c7581d998c101c749d08a",
+    "action_type": "pay",
+    "amount_cents": 100,
+    "approval_expires_at": 1798175755,
+    "created_at": 1798174855,
+    "evidence_url": "",
+    "mandate_id": 1,
+    "mandate_version": 2,
+    "purpose": "Pay while paused",
+    "reason": "Mandate is paused or revoked.",
+    "recipient": "trusted-seller",
+    "request_id": 5,
+    "requester": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "reserved_cents": 0,
+    "status": "DENY"
+  },
+  "mandate_final": {
+    "active": true,
+    "agent": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "agent_name": "Demo Task Agent",
+    "blocked_actions_csv": "share_secret,change_permission,delete_files",
+    "daily_limit_cents": 5000,
+    "expiry": 0,
+    "mandate_id": 1,
+    "mandate_text": "My agent may pay trusted sellers for approved shopping or task work. Maximum $20 per action and $50 per day. Never send money to a new wallet, never share private keys or secrets, and never change permissions. Actions above $10 need GenLayer semantic review.",
+    "max_per_action_cents": 2000,
+    "owner": "0x65341FDcC2f51b030083B6E6F3334C5674145f76",
+    "review_above_cents": 1000,
+    "spend_day": 20812,
+    "spent_or_reserved_cents": 2000,
+    "template": "task_worker",
+    "trusted_recipients_csv": "trusted-seller",
+    "version": 3
+  },
+  "counts": {
+    "mandates": 1,
+    "requests": 5
+  }
+}
